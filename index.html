@@ -282,7 +282,6 @@
         <p>Бонусная система «У Михалыча». Зелёные с коронами — сдали. Красные с фамилиями — пока нет в списке, и это очень жаль: тесты всё-таки нужно сдавать.</p>
         <div class="links">
           <a href="https://arimberg-svg.github.io/bonus-quiz-mihalych/">Сдать тест →</a>
-          <a class="ghost" href="https://arimberg-svg.github.io/test-loyalnosti-avgust-2026/">Эта открытка на GitHub</a>
         </div>
       </header>
 
@@ -373,7 +372,7 @@
 
     const STORES = [
       { n: 1, title: "№1 · Дружбы 66", people: [
-        { name: "Абушева Яна", role: "СПК", note: "отпуск" },
+        { name: "Абушева Яна", role: "СПК", until: "до 30.08.2026" },
         { name: "Бабич Ольга", role: "Кассир" },
         { name: "Брагина Татьяна", role: "Кассир" }
       ]},
@@ -383,10 +382,10 @@
       ]},
       { n: 3, title: "№3 · Республики 256к5", people: [
         { name: "Строкина Дарья", role: "СПК" },
-        { name: "Огнева Наталья", role: "Кассир", note: "отпуск" }
+        { name: "Огнева Наталья", role: "Кассир", until: "до 29.08.2026" }
       ]},
       { n: 5, title: "№5 · Бабарынка", people: [
-        { name: "Зырянова Анастасия", role: "Кассир", note: "отпуск" },
+        { name: "Зырянова Анастасия", role: "Кассир", until: "по 30.08.2026" },
         { name: "Лаптева Тамара", role: "Кассир" }
       ]},
       { n: 7, title: "№7 · Ожогино", people: [
@@ -401,7 +400,7 @@
         { name: "Султанова Кристина", role: "Кассир" }
       ]},
       { n: 11, title: "№11 · Березняки", people: [
-        { name: "Одинцов Максим", role: "СПК", note: "отпуск" },
+        { name: "Одинцов Максим", role: "СПК", until: "по 28.08.2026" },
         { name: "Важенина Татьяна", role: "Кассир" }
       ]},
       { n: 12, title: "№12 · Чайка", people: [
@@ -416,11 +415,11 @@
       ]},
       { n: 17, title: "№17 · Луговое", people: [
         { name: "Ключка Евгений", role: "СПК" },
-        { name: "Фёдорова Юлия", role: "Кассир", note: "отпуск" }
+        { name: "Фёдорова Юлия", role: "Кассир", until: "по 28.08.2026" }
       ]},
       { n: 20, title: "№20 · Перевалово", people: [
         { name: "Серебренникова Ксения", role: "СПК" },
-        { name: "Егорова Ирина", role: "СПК", note: "отпуск" }
+        { name: "Егорова Ирина", role: "СПК", until: "по 01.09.2026" }
       ]},
       { n: 21, title: "№21 · Успенка", people: [
         { name: "Юрлов Игорь", role: "СПК" }
@@ -455,11 +454,11 @@
       byDate("23.08", "23 августа", PASSED);
 
     function label(p) {
-      return [p.name, p.role].filter(Boolean).join(" · ");
+      return [p.name, p.role, p.until].filter(Boolean).join(" · ");
     }
 
     function splitPeople(people, onVac) {
-      return people.filter((p) => (p.note === "отпуск") === onVac);
+      return people.filter((p) => Boolean(p.until) === onVac);
     }
 
     function renderStores(list, vac) {
