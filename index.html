@@ -286,7 +286,7 @@
       </header>
 
       <div class="stats">
-        <article class="ok"><b>17</b><span>сдали тест</span></article>
+        <article class="ok"><b id="pass-count">0</b><span>сдали тест</span></article>
         <article class="bad"><b id="fail-count">0</b><span>не сдали</span></article>
         <article class="vac"><b id="vac-count">0</b><span>не сдали, в отпуске</span></article>
         <article class="p"><b>4</b><span>дня на сдачу · 21–24.08</span></article>
@@ -363,6 +363,7 @@
       { name: "Шушарина Ольга", store: "№17 · Луговое", date: "21.08", who: "Сдала" },
       { name: "Русских Вероника", store: "№19 · Тюнёво", date: "21.08", who: "Сдала" },
       { name: "Вакарин Никита", store: "№27 · Ембаево", date: "21.08", who: "Сдал" },
+      { name: "Строкина Дарья", store: "№3 · Республики 256к5", date: "21.08", who: "Сдала" },
       { name: "Вяткин Александр", store: "№28 · Талица", date: "22.08", who: "Сдал" },
       { name: "Кочкуркин Никита", store: "№15 · МСК 6 км", date: "22.08", who: "Сдал" },
       { name: "Ширяева Мария", store: "№10 · Антипино", date: "23.08", who: "Сдала" },
@@ -381,7 +382,6 @@
         { name: "Абрамова Надия", role: "Кассир" }
       ]},
       { n: 3, title: "№3 · Республики 256к5", people: [
-        { name: "Строкина Дарья", role: "СПК" },
         { name: "Огнева Наталья", role: "Кассир", until: "до 29.08.2026" }
       ]},
       { n: 5, title: "№5 · Бабарынка", people: [
@@ -474,6 +474,7 @@
       }).join("");
     }
 
+    document.getElementById("pass-count").textContent = String(PASSED.length);
     const failCount = STORES.reduce((n, s) => n + splitPeople(s.people, false).length, 0);
     const vacCount = STORES.reduce((n, s) => n + splitPeople(s.people, true).length, 0);
     document.getElementById("fail-count").textContent = String(failCount);
