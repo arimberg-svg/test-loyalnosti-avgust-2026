@@ -25,7 +25,9 @@
       --bad-deep: #9b1530;
       --bad-bg: #fdecee;
       --bad-line: #f3b4bd;
-      --gold: #d4a017;
+      --vac: #9a6700;
+      --vac-bg: #fff8e8;
+      --vac-line: #f0d78c;
       --line: rgba(66, 8, 168, 0.16);
       --font: "Manrope", "Segoe UI", sans-serif;
       --display: "Geologica", "Manrope", sans-serif;
@@ -116,7 +118,7 @@
     }
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 1px;
       background: rgba(66, 8, 168, 0.12);
     }
@@ -128,6 +130,7 @@
     .stats span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
     .stats .ok b { color: var(--ok); }
     .stats .bad b { color: var(--bad); }
+    .stats .vac b { color: var(--vac); }
     .stats .p b { color: var(--p); }
     .body { padding: 26px 28px 32px; }
     .section-head {
@@ -212,6 +215,17 @@
       padding: 12px 14px 10px;
     }
     .store.hidden { display: none; }
+    .store.vac {
+      border-color: var(--vac-line);
+      background: var(--vac-bg);
+    }
+    .store.vac .store-h b { color: #7a5200; }
+    .store.vac .store-h span { color: var(--vac); }
+    .store.vac .names span {
+      background: #fff;
+      border-color: var(--vac-line);
+      color: #7a5200;
+    }
     .store-h {
       display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
       margin-bottom: 8px;
@@ -239,7 +253,7 @@
     }
     @media (max-width: 720px) {
       .hero, .body { padding-left: 18px; padding-right: 18px; }
-      .stats { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
       .chip { display: none; }
     }
     @media print {
@@ -274,7 +288,8 @@
 
       <div class="stats">
         <article class="ok"><b>17</b><span>сдали тест</span></article>
-        <article class="bad"><b id="fail-count">0</b><span>ещё не сдали</span></article>
+        <article class="bad"><b id="fail-count">0</b><span>не сдали</span></article>
+        <article class="vac"><b id="vac-count">0</b><span>не сдали, в отпуске</span></article>
         <article class="p"><b>4</b><span>дня на сдачу · 21–24.08</span></article>
       </div>
 
@@ -304,12 +319,18 @@
 
         <div class="section-head">
           <h2 style="color:#c81e3a">Не сдали</h2>
-          <p>Красные — СПК и кассиры, кого нет в результатах</p>
+          <p>Красные — СПК и кассиры на работе, кого нет в результатах</p>
         </div>
         <div class="toolbar">
           <input id="q" type="search" placeholder="Поиск по фамилии или магазину…" autocomplete="off" />
         </div>
         <div id="failed"></div>
+
+        <div class="section-head">
+          <h2 style="color:#9a6700">Не сдали, но в отпуске</h2>
+          <p>Тест ещё впереди — сдадут после выхода</p>
+        </div>
+        <div id="vacation"></div>
 
         <footer>
           <span>
@@ -433,20 +454,40 @@
       byDate("22.08", "22 августа", PASSED) +
       byDate("23.08", "23 августа", PASSED);
 
-    const label = (p) => p.note ? `${p.name} · ${p.role} · ${p.note}` : `${p.name} · ${p.role}`;
-    const failCount = STORES.reduce((n, s) => n + s.people.length, 0);
+    function label(p) {
+      return [p.name, p.role].filter(Boolean).join(" · ");
+    }
+
+    function splitPeople(people, onVac) {
+      return people.filter((p) => (p.note === "отпуск") === onVac);
+    }
+
+    function renderStores(list, vac) {
+      return list.map((s) => {
+        const people = splitPeople(s.people, vac);
+        if (!people.length) return "";
+        const cls = vac ? "store vac" : "store";
+        const hay = (s.title + " " + people.map((p) => p.name + " " + p.role).join(" ")).toLowerCase();
+        return `<section class="${cls}" data-hay="${hay}">
+          <div class="store-h"><b>${s.title}</b><span>${people.length}</span></div>
+          <div class="names">${people.map((p) => `<span>${label(p)}</span>`).join("")}</div>
+        </section>`;
+      }).join("");
+    }
+
+    const failCount = STORES.reduce((n, s) => n + splitPeople(s.people, false).length, 0);
+    const vacCount = STORES.reduce((n, s) => n + splitPeople(s.people, true).length, 0);
     document.getElementById("fail-count").textContent = String(failCount);
+    document.getElementById("vac-count").textContent = String(vacCount);
 
     const failedEl = document.getElementById("failed");
-    failedEl.innerHTML = STORES.map((s) => `
-      <section class="store" data-hay="${(s.title + " " + s.people.map((p) => p.name + " " + p.role).join(" ")).toLowerCase()}">
-        <div class="store-h"><b>${s.title}</b><span>${s.people.length}</span></div>
-        <div class="names">${s.people.map((p) => `<span>${label(p)}</span>`).join("")}</div>
-      </section>`).join("");
+    const vacEl = document.getElementById("vacation");
+    failedEl.innerHTML = renderStores(STORES, false);
+    vacEl.innerHTML = renderStores(STORES, true);
 
     document.getElementById("q").addEventListener("input", (e) => {
       const q = e.target.value.trim().toLowerCase();
-      failedEl.querySelectorAll(".store").forEach((el) => {
+      document.querySelectorAll(".store").forEach((el) => {
         el.classList.toggle("hidden", q && !el.dataset.hay.includes(q));
       });
     });
