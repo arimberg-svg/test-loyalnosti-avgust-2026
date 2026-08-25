@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Тест лояльности 21–24 августа 2026 · кто сдал</title>
+  <meta name="theme-color" content="#4208a8" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --p: #4208a8;
+      --p2: #5b21d6;
+      --paper: #ffffff;
+      --bg: #f4f0ff;
+      --ink: #1a1033;
+      --muted: #5c5278;
+      --ok: #157a45;
+      --ok-deep: #0f5c34;
+      --ok-bg: #e7f7ee;
+      --ok-line: #9ad4b4;
+      --bad: #c81e3a;
+      --bad-deep: #9b1530;
+      --bad-bg: #fdecee;
+      --bad-line: #f3b4bd;
+      --gold: #d4a017;
+      --line: rgba(66, 8, 168, 0.16);
+      --font: "Manrope", "Segoe UI", sans-serif;
+      --display: "Geologica", "Manrope", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+    .glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(900px 420px at 8% -8%, rgba(66, 8, 168, 0.16), transparent 58%),
+        radial-gradient(700px 380px at 96% 0%, rgba(91, 33, 214, 0.1), transparent 55%),
+        linear-gradient(180deg, #ffffff 0%, #f7f4ff 42%, #efe9ff 100%);
+    }
+    .page {
+      position: relative; z-index: 1;
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 56px;
+    }
+    .postcard {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(66, 8, 168, 0.08);
+    }
+    .hero {
+      position: relative;
+      padding: 28px 32px 26px;
+      background: linear-gradient(135deg, #4208a8 0%, #5b21d6 58%, #7a3cff 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; right: -40px; top: -50px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .hero-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; position: relative; z-index: 1;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      height: 42px; width: auto; display: block;
+      background: #fff; border-radius: 10px; padding: 6px 10px;
+    }
+    .chip {
+      font-size: 12px; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.35);
+      padding: 7px 12px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero h1 {
+      position: relative; z-index: 1;
+      font-family: var(--display);
+      font-size: clamp(26px, 4.4vw, 40px);
+      line-height: 1.12; letter-spacing: -.03em;
+      margin: 22px 0 8px; font-weight: 800;
+    }
+    .hero p {
+      position: relative; z-index: 1;
+      margin: 0 0 16px; max-width: 62ch;
+      color: rgba(255,255,255,.88); font-weight: 600; font-size: 15px;
+    }
+    .links {
+      position: relative; z-index: 1;
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .links a {
+      display: inline-flex; align-items: center;
+      background: #fff; color: var(--p);
+      font-weight: 800; font-size: 13px;
+      padding: 10px 14px; border-radius: 999px;
+      text-decoration: none;
+    }
+    .links a.ghost {
+      background: transparent; color: #fff;
+      border: 1px solid rgba(255,255,255,.4);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(66, 8, 168, 0.12);
+    }
+    .stats article { background: #fff; padding: 16px 20px; }
+    .stats b {
+      display: block; font-family: var(--display);
+      font-size: 28px; letter-spacing: -.03em; line-height: 1;
+    }
+    .stats span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .stats .ok b { color: var(--ok); }
+    .stats .bad b { color: var(--bad); }
+    .stats .p b { color: var(--p); }
+    .body { padding: 26px 28px 32px; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin: 8px 0 14px; flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0; font-family: var(--display); font-size: 22px;
+      letter-spacing: -.02em; display: flex; align-items: center; gap: 10px;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .day { margin: 0 0 18px; }
+    .day h3 {
+      margin: 0 0 10px;
+      font-size: 12px; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--p);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .day h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      position: relative;
+      border-radius: 16px;
+      padding: 14px 14px 12px 16px;
+      overflow: hidden;
+    }
+    .card.pass {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: var(--ok-deep);
+    }
+    .card .deco {
+      position: absolute; right: 8px; top: 8px;
+      display: flex; gap: 3px;
+    }
+    .card .name {
+      font-family: var(--display);
+      font-size: 16px; font-weight: 700; letter-spacing: -.02em;
+      margin: 0 28px 4px 0;
+    }
+    .card .meta { margin: 0; font-size: 12px; font-weight: 700; opacity: .82; }
+    .card .badge {
+      display: inline-flex; margin-top: 8px;
+      font-size: 11px; font-weight: 800; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--ok);
+    }
+    .motivate {
+      margin: 8px 0 16px;
+      background: linear-gradient(135deg, #c81e3a 0%, #9b1530 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .motivate h2 {
+      margin: 0 0 8px; font-family: var(--display); font-size: 20px;
+    }
+    .motivate p { margin: 0; font-weight: 600; font-size: 14.5px; line-height: 1.5; max-width: 74ch; }
+    .motivate a {
+      display: inline-block; margin-top: 12px;
+      background: #fff; color: var(--bad);
+      font-weight: 800; font-size: 13px;
+      padding: 9px 14px; border-radius: 999px;
+      text-decoration: none;
+    }
+    .toolbar {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      margin: 0 0 14px;
+    }
+    .toolbar input {
+      flex: 1 1 240px; font: inherit; font-size: 14px; font-weight: 650;
+      padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+    }
+    .store {
+      margin: 0 0 12px;
+      border: 1px solid var(--bad-line);
+      background: #fff8f8;
+      border-radius: 16px;
+      padding: 12px 14px 10px;
+    }
+    .store.hidden { display: none; }
+    .store-h {
+      display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .store-h b { font-family: var(--display); font-size: 15px; color: var(--bad-deep); }
+    .store-h span { font-size: 12px; font-weight: 800; color: var(--bad); }
+    .names { display: flex; flex-wrap: wrap; gap: 6px; }
+    .names span {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-line);
+      color: var(--bad-deep);
+      font-size: 13px; font-weight: 750;
+      padding: 5px 9px; border-radius: 999px;
+    }
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap;
+      margin-top: 22px; color: var(--muted); font-size: 12px; font-weight: 650;
+    }
+    footer a { color: var(--p); font-weight: 800; }
+    .print-btn {
+      font: inherit; font-weight: 800; font-size: 13px;
+      background: var(--p); color: #fff; border: 0;
+      padding: 9px 14px; border-radius: 999px; cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .hero, .body { padding-left: 18px; padding-right: 18px; }
+      .stats { grid-template-columns: 1fr; }
+      .chip { display: none; }
+    }
+    @media print {
+      .glow, .print-btn, .toolbar { display: none !important; }
+      body { background: #fff; }
+      .page { width: auto; margin: 0; padding: 0; }
+      .postcard { box-shadow: none; border: 0; border-radius: 0; }
+      .hero, .card, .motivate, .stats article, .store, .names span {
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="page">
+    <article class="postcard">
+      <header class="hero">
+        <div class="hero-top">
+          <div class="brand">
+            <img src="assets/logo.png" alt="У Михалыча" />
+          </div>
+          <span class="chip">21–24 августа 2026</span>
+        </div>
+        <h1>Тест лояльности:<br />кто сдал — и кому ещё надо</h1>
+        <p>Бонусная система «У Михалыча». Зелёные с коронами — сдали. Красные с фамилиями — пока нет в списке, и это очень жаль: тесты всё-таки нужно сдавать.</p>
+        <div class="links">
+          <a href="https://arimberg-svg.github.io/bonus-quiz-mihalych/">Сдать тест →</a>
+          <a class="ghost" href="https://arimberg-svg.github.io/test-loyalnosti-avgust-2026/">Эта открытка на GitHub</a>
+        </div>
+      </header>
+
+      <div class="stats">
+        <article class="ok"><b>17</b><span>сдали тест</span></article>
+        <article class="bad"><b id="fail-count">0</b><span>ещё не сдали</span></article>
+        <article class="p"><b>4</b><span>дня на сдачу · 21–24.08</span></article>
+      </div>
+
+      <div class="body">
+        <div class="section-head">
+          <h2>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3.5 9.2 7.2 12 12 4.8 16.8 12l3.7-2.8V19H3.5V9.2Z" fill="#157a45"/>
+              <path d="M5 19h14v1.6H5V19Z" fill="#0f5c34"/>
+              <circle cx="12" cy="4.2" r="1.3" fill="#d4a017"/>
+            </svg>
+            Сдали
+          </h2>
+          <p>Зелёные — прошли тест по бонусной системе</p>
+        </div>
+        <div id="passed"></div>
+
+        <div class="motivate">
+          <h2>Очень жаль, что вас нет среди сдавших</h2>
+          <p>
+            Тесты — не галочка в отчёте. Так мы учимся предлагать карту, регистрировать клиента
+            и не терять его бонусы. Надо всё-таки сдавать тесты — это важно для вас,
+            для команды и для всей сети. Ниже — фамилии тех, кого в результатах за 21–24 августа нет.
+          </p>
+          <a href="https://arimberg-svg.github.io/bonus-quiz-mihalych/">Сдать тест лояльности →</a>
+        </div>
+
+        <div class="section-head">
+          <h2 style="color:#c81e3a">Не сдали</h2>
+          <p>Красные — СПК и кассиры, кого нет в результатах</p>
+        </div>
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="Поиск по фамилии или магазину…" autocomplete="off" />
+        </div>
+        <div id="failed"></div>
+
+        <footer>
+          <span>
+            Открытка:
+            <a href="https://arimberg-svg.github.io/test-loyalnosti-avgust-2026/">arimberg-svg.github.io/test-loyalnosti-avgust-2026</a>
+            · тест:
+            <a href="https://arimberg-svg.github.io/bonus-quiz-mihalych/">bonus-quiz-mihalych</a>
+          </span>
+          <button class="print-btn" type="button" onclick="window.print()">Печать / PDF</button>
+        </footer>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const STAR = `<span class="deco" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.2 9.5 5h3.8l-3 2.3L11.7 11 8 8.8 4.3 11l1.4-3.7-3-2.3h3.8L8 1.2Z" fill="#d4a017"/></svg>
+      <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.2 9.5 5h3.8l-3 2.3L11.7 11 8 8.8 4.3 11l1.4-3.7-3-2.3h3.8L8 1.2Z" fill="#157a45"/></svg>
+    </span>`;
+
+    const PASSED = [
+      { name: "Никифоров Евгений", store: "№12 · Чайка", date: "21.08", who: "Сдал" },
+      { name: "Головин Евгений", store: "№25 · Щорса", date: "21.08", who: "Сдал" },
+      { name: "Сердцова Мария", store: "№19 · Тюнёво", date: "21.08", who: "Сдала" },
+      { name: "Колегов Сергей", store: "№29 · Утятская", date: "21.08", who: "Сдал" },
+      { name: "Конькова Валентина", store: "№18 · Решетникова", date: "21.08", who: "Сдала" },
+      { name: "Сарана Олег", store: "№15 · МСК 6 км", date: "21.08", who: "Сдал" },
+      { name: "Гитлайн Евгения", store: "№13 · Винзили", date: "21.08", who: "Сдала" },
+      { name: "Катрич Константин", store: "№5 · Бабарынка", date: "21.08", who: "Сдал" },
+      { name: "Окуньков Алексей", store: "№26 · Омская", date: "21.08", who: "Сдал" },
+      { name: "Шушарина Ольга", store: "№17 · Луговое", date: "21.08", who: "Сдала" },
+      { name: "Русских Вероника", store: "№19 · Тюнёво", date: "21.08", who: "Сдала" },
+      { name: "Вакарин Никита", store: "№27 · Ембаево", date: "21.08", who: "Сдал" },
+      { name: "Вяткин Александр", store: "№28 · Талица", date: "22.08", who: "Сдал" },
+      { name: "Кочкуркин Никита", store: "№15 · МСК 6 км", date: "22.08", who: "Сдал" },
+      { name: "Ширяева Мария", store: "№10 · Антипино", date: "23.08", who: "Сдала" },
+      { name: "Тюрина Юлия", store: "Интернет-магазин", date: "23.08", who: "Сдала" },
+      { name: "Бучельников Алексей", store: "№9 · Червишево", date: "23.08", who: "Сдал" }
+    ];
+
+    const STORES = [
+      { n: 1, title: "№1 · Дружбы 66", people: [
+        { name: "Абушева Яна", role: "СПК", note: "отпуск" },
+        { name: "Бабич Ольга", role: "Кассир" },
+        { name: "Брагина Татьяна", role: "Кассир" }
+      ]},
+      { n: 2, title: "№2 · Авторемонтная", people: [
+        { name: "Умарова Евдокия", role: "СПК" },
+        { name: "Абрамова Надия", role: "Кассир" }
+      ]},
+      { n: 3, title: "№3 · Республики 256к5", people: [
+        { name: "Строкина Дарья", role: "СПК" },
+        { name: "Огнева Наталья", role: "Кассир", note: "отпуск" }
+      ]},
+      { n: 5, title: "№5 · Бабарынка", people: [
+        { name: "Зырянова Анастасия", role: "Кассир", note: "отпуск" },
+        { name: "Лаптева Тамара", role: "Кассир" }
+      ]},
+      { n: 7, title: "№7 · Ожогино", people: [
+        { name: "Булатов Артём", role: "СПК" }
+      ]},
+      { n: 9, title: "№9 · Червишево", people: [
+        { name: "Топорищев Александр", role: "СПК" }
+      ]},
+      { n: 10, title: "№10 · Антипино", people: [
+        { name: "Никитина Юлия", role: "СПК" },
+        { name: "Султанова Кристина", role: "Кассир" }
+      ]},
+      { n: 11, title: "№11 · Березняки", people: [
+        { name: "Одинцов Максим", role: "СПК", note: "отпуск" },
+        { name: "Важенина Татьяна", role: "Кассир" }
+      ]},
+      { n: 12, title: "№12 · Чайка", people: [
+        { name: "Вихарева Юлия", role: "Кассир" },
+        { name: "Узкоглазова Мария", role: "Кассир" }
+      ]},
+      { n: 14, title: "№14 · Боровский", people: [
+        { name: "Лаговщина Ирина", role: "СПК" }
+      ]},
+      { n: 15, title: "№15 · МСК 6 км", people: [
+        { name: "Кожевникова Ольга", role: "Кассир" }
+      ]},
+      { n: 17, title: "№17 · Луговое", people: [
+        { name: "Ключка Евгений", role: "СПК" },
+        { name: "Фёдорова Юлия", role: "Кассир", note: "отпуск" }
+      ]},
+      { n: 20, title: "№20 · Перевалово", people: [
+        { name: "Серебренникова Ксения", role: "СПК" },
+        { name: "Егорова Ирина", role: "СПК", note: "отпуск" }
+      ]},
+      { n: 21, title: "№21 · Успенка", people: [
+        { name: "Юрлов Игорь", role: "СПК" }
+      ]},
+      { n: 22, title: "№22 · Ялуторовск, Ворошилова", people: [
+        { name: "Кондратьева Ирина", role: "СПК" }
+      ]},
+      { n: 27, title: "№27 · Ембаево", people: [
+        { name: "Смирнов Александр", role: "СПК" }
+      ]},
+      { n: 28, title: "№28 · Талица", people: [
+        { name: "Сидоров Максим", role: "СПК" }
+      ]}
+    ];
+
+    function card(p) {
+      return `<article class="card pass">${STAR}
+        <p class="name">${p.name}</p>
+        <p class="meta">${p.store}</p>
+        <div class="badge">${p.who} · ${p.date}</div>
+      </article>`;
+    }
+
+    function byDate(date, label, items) {
+      const rows = items.filter((p) => p.date === date);
+      return `<section class="day"><h3>${label} · ${rows.length}</h3><div class="grid">${rows.map(card).join("")}</div></section>`;
+    }
+
+    document.getElementById("passed").innerHTML =
+      byDate("21.08", "21 августа", PASSED) +
+      byDate("22.08", "22 августа", PASSED) +
+      byDate("23.08", "23 августа", PASSED);
+
+    const label = (p) => p.note ? `${p.name} · ${p.role} · ${p.note}` : `${p.name} · ${p.role}`;
+    const failCount = STORES.reduce((n, s) => n + s.people.length, 0);
+    document.getElementById("fail-count").textContent = String(failCount);
+
+    const failedEl = document.getElementById("failed");
+    failedEl.innerHTML = STORES.map((s) => `
+      <section class="store" data-hay="${(s.title + " " + s.people.map((p) => p.name + " " + p.role).join(" ")).toLowerCase()}">
+        <div class="store-h"><b>${s.title}</b><span>${s.people.length}</span></div>
+        <div class="names">${s.people.map((p) => `<span>${label(p)}</span>`).join("")}</div>
+      </section>`).join("");
+
+    document.getElementById("q").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      failedEl.querySelectorAll(".store").forEach((el) => {
+        el.classList.toggle("hidden", q && !el.dataset.hay.includes(q));
+      });
+    });
+  </script>
+</body>
+</html>
